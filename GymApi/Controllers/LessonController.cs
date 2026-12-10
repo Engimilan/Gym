@@ -44,7 +44,7 @@ namespace GymApi.Controllers
         }
 
         [HttpGet("allLesson")]
-        public async Task<IActionResult> AllLesson()
+        public async Task<IActionResult> allLesson()
         {
             try
             {
@@ -79,6 +79,61 @@ namespace GymApi.Controllers
                 else
                 {
                     return StatusCode(200, new { message = "Jo", result = lesson });
+                }
+            }
+            catch (Exception ex)
+            {
+                return StatusCode(400, new { message = ex.Message });
+            }
+        }
+
+        [HttpPut("update")]
+        public async Task<IActionResult> Update([FromQuery] Guid id, [FromBody] UpdateLessonDTO updatedto)
+        {
+            try
+            {
+                var lesson = await _context.Lessons.FindAsync(id);
+
+                if (lesson is null)
+                {
+                    return StatusCode(404, new { message = "Sikertelen update" });
+                }
+                else
+                {
+                    lesson.Name = updatedto.Name;
+                    lesson.Trainer = updatedto.Trainer;
+                    lesson.DurationMinutes = updatedto.DurationMinutes;
+                    lesson.Level = updatedto.Level;
+
+                    await _context.SaveChangesAsync();
+
+                    return StatusCode(200, new { message = "Sikeres update", result = lesson });
+                }
+            }
+            catch (Exception ex)
+            {
+                return StatusCode(400, new { message = ex.Message });
+            }
+        }
+
+
+        [HttpDelete("deleteLesson")]
+        public async Task<IActionResult> DeleteLesson([FromQuery] Guid id)
+        {
+            try
+            {
+                var lesson = await _context.Lessons.FindAsync(id);
+
+                if (lesson is null)
+                {
+                    return StatusCode(404, new { message = "Torles sikertelen" });
+                }
+                else
+                {
+                    _context.Lessons.Remove(lesson);
+                    await _context.SaveChangesAsync();
+
+                    return StatusCode(200, new { message = "Torolve", result = lesson });
                 }
             }
             catch (Exception ex)

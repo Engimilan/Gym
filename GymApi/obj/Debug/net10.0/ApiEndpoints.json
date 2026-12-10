@@ -1,0 +1,44 @@
+[
+  {
+    "ContainingType": "GymApi.Controllers.LessonController",
+    "Method": "AllLesson",
+    "RelativePath": "lessons/allLesson",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "GymApi.Controllers.LessonController",
+    "Method": "ById",
+    "RelativePath": "lessons/byId",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "id",
+        "Type": "System.Guid",
+        "IsRequired": false
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "GymApi.Controllers.LessonController",
+    "Method": "NewLesson",
+    "RelativePath": "lessons/newLesson",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "newlesson",
+        "Type": "GymApi.Models.DTOs.NewLessonDTO",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  }
+]

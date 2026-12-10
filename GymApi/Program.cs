@@ -1,6 +1,7 @@
 
 using GymApi.Models;
 using Microsoft.EntityFrameworkCore;
+using Scalar.AspNetCore;
 
 namespace GymApi
 {
@@ -26,6 +27,7 @@ namespace GymApi
             if (app.Environment.IsDevelopment())
             {
                 app.MapOpenApi();
+                app.MapScalarApiReference();
             }
 
             app.UseHttpsRedirection();

@@ -137,3 +137,5 @@ C:\Users\engim\Desktop\back\gymapi\GymApi\GymApi\obj\Debug\net10.0\refint\GymApi
 C:\Users\engim\Desktop\back\gymapi\GymApi\GymApi\obj\Debug\net10.0\GymApi.pdb
 C:\Users\engim\Desktop\back\gymapi\GymApi\GymApi\obj\Debug\net10.0\GymApi.genruntimeconfig.cache
 C:\Users\engim\Desktop\back\gymapi\GymApi\GymApi\obj\Debug\net10.0\ref\GymApi.dll
+C:\Users\engim\Desktop\back\gymapi\GymApi\GymApi\obj\Debug\net10.0\GymApi.sourcelink.json
+C:\Users\engim\Desktop\back\gymapi\GymApi\GymApi\obj\Debug\net10.0\staticwebassets.upToDateCheck.txt
